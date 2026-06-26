@@ -30,17 +30,17 @@ app.use('/api/auth/login', rateLimit({
 }));
 
 // ── SERVE ADMIN PANEL ──
-app.use(express.static(path.join(__dirname, '../admin')));
+app.use(express.static(path.join(__dirname, 'admin')));
 
 // ── API ROUTES ──
-app.use('/api', require('./routes/index'));
+app.use('/api', require('./index'));
 
 // Health check
 app.get('/health', (req, res) => res.json({ status: 'ok', brand: 'Rao Cooking', time: new Date() }));
 
 // Admin panel fallback
 app.get('/admin*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../admin/index.html'));
+  res.sendFile(path.join(__dirname, 'admin/index.html'));
 });
 
 // 404

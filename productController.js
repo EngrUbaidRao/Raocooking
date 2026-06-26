@@ -1,4 +1,4 @@
-const pool = require('../config/database');
+const pool = require('./database');
 
 // Public: Get all active products
 exports.getProducts = async (req, res) => {

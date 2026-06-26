@@ -1,4 +1,4 @@
-const pool = require('../config/database');
+const pool = require('./database');
 
 // Generate order ID
 const genOrderId = () => 'RC' + Date.now().toString().slice(-8);
