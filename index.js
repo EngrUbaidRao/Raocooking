@@ -1,11 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const { protect, adminOnly } = require('../middleware/auth');
+const { protect, adminOnly } = require('./auth');
 
-const auth    = require('../controllers/authController');
-const orders  = require('../controllers/orderController');
-const products= require('../controllers/productController');
-const misc    = require('../controllers/miscController');
+const auth    = require('./authController');
+const orders  = require('./orderController');
+const products= require('./productController');
+const misc    = require('./miscController');
 
 // ── AUTH ──
 router.post('/auth/login', auth.login);
